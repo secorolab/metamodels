@@ -539,6 +539,10 @@ geom-op-ext:LineOnLineProjection
         sh:class geom-coord:DirectionCoordinate
     ] .
 
+# in is the 3-vector read: a twist or wrench part, or the view exposing a pose's position. With a
+# direction, the norm is taken across it.
+geom-op-ext:VectorNorm a rdfs:Class .
+
 geom-op-ext:PathParameterShape
     a sh:NodeShape ;
     sh:message "A path parameter must be a dimensionless quantity whose value, when it has one, lies in the interval [0, 1]." ;

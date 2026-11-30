@@ -2,9 +2,28 @@
     "@context": {
         "@version": 1.1,
         "slv-ext": "https://secorolab.github.io/metamodels/task/solver-specification#",
+        "xsd": "http://www.w3.org/2001/XMLSchema#",
 
         "CommandForwardingSolver": "slv-ext:CommandForwardingSolver",
         "VelocityDistributionSolver": "slv-ext:VelocityDistributionSolver",
-        "ForceCompositionSolver": "slv-ext:ForceCompositionSolver"
+        "ForceCompositionSolver": "slv-ext:ForceCompositionSolver",
+
+        "VelocityConstraintSpecification": "slv-ext:VelocityConstraintSpecification",
+        "PoseConstraintSpecification": "slv-ext:PoseConstraintSpecification",
+        "DirectionAligned": "slv-ext:DirectionAligned",
+
+        "InverseVelocityPseudoInverse": "slv-ext:InverseVelocityPseudoInverse",
+        "InverseVelocityGivens": "slv-ext:InverseVelocityGivens",
+        "InverseVelocityNullSpaceOptimization": "slv-ext:InverseVelocityNullSpaceOptimization",
+        "InverseVelocityWeightedDampedLeastSquares": "slv-ext:InverseVelocityWeightedDampedLeastSquares",
+
+        "tolerance": { "@id": "slv-ext:tolerance", "@type": "@id" },
+        "maximum-iterations": { "@id": "slv-ext:maximum-iterations", "@type": "xsd:integer" },
+        "damping": { "@id": "slv-ext:damping", "@type": "@id" },
+        "task-weights": { "@id": "slv-ext:task-weights", "@type": "xsd:double", "@container": "@list" },
+        "joint-weights": { "@id": "slv-ext:joint-weights", "@type": "@id", "@container": "@set" },
+        "nullspace-target": { "@id": "slv-ext:nullspace-target", "@type": "@id", "@container": "@set" },
+        "nullspace-weights": { "@id": "slv-ext:nullspace-weights", "@type": "@id", "@container": "@set" },
+        "nullspace-gain": { "@id": "slv-ext:nullspace-gain", "@type": "@id" }
     }
 }
