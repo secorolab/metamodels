@@ -157,6 +157,15 @@
                 "distance": { "@id": "geom-op:distance", "@type": "@id" },
                 "gradient": { "@id": "geom-op-ext:gradient", "@type": "@id" }
             }
+        },
+
+        "VectorNorm": {
+            "@id": "geom-op-ext:VectorNorm",
+            "@context": {
+                "in":        { "@id": "geom-op:in", "@type": "@id" },
+                "direction": { "@id": "geom-op:direction", "@type": "@id" },
+                "norm":      { "@id": "geom-op-ext:norm", "@type": "@id" }
+            }
         }
     }
 }

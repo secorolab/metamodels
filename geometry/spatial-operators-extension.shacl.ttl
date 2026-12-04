@@ -539,6 +539,29 @@ geom-op-ext:LineOnLineProjection
         sh:class geom-coord:DirectionCoordinate
     ] .
 
+geom-op-ext:VectorNorm
+    a rdfs:Class, sh:NodeShape ;
+    sh:targetClass geom-op-ext:VectorNorm ;
+    sh:message "A vector norm needs one 3-vector input, at most one direction to take it across, and produces one norm quantity." ;
+    sh:property [
+        sh:path geom-op:in ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path geom-op:direction ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path geom-op-ext:norm ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:class qudt:Quantity
+    ] .
+
 geom-op-ext:PathParameterShape
     a sh:NodeShape ;
     sh:message "A path parameter must be a dimensionless quantity whose value, when it has one, lies in the interval [0, 1]." ;

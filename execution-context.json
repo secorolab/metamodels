@@ -14,6 +14,7 @@
 
         "has-config": { "@id": "exec:has-config", "@type": "@json" },
         "runs-scene": { "@id": "exec:runs-scene", "@type": "@id" },
+        "tick": { "@id": "exec:tick", "@type": "@id" },
 
         "realizes": { "@id": "exec:realizes", "@type": "@id" }
     }

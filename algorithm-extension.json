@@ -8,8 +8,8 @@
         "Saturation": {
             "@id": "algo-ext:Saturation",
             "@context": {
-                "in": { "@id": "algo-ext:in", "@type": "@id" },
-                "out": { "@id": "algo-ext:out", "@type": "@id" },
+                "in": { "@id": "algo-ext:in", "@type": "@id", "@container": "@set" },
+                "out": { "@id": "algo-ext:out", "@type": "@id", "@container": "@set" },
                 "maximum-absolute-value": { "@id": "algo-ext:maximum-absolute-value", "@type": "@id" },
                 "lower-bound": { "@id": "algo-ext:lower-bound", "@type": "@id" },
                 "upper-bound": { "@id": "algo-ext:upper-bound", "@type": "@id" }
