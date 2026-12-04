@@ -2,6 +2,7 @@
 @prefix slv-ext:  <https://secorolab.github.io/metamodels/task/solver-specification#> .
 @prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix sh:       <http://www.w3.org/ns/shacl#> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
 @prefix geom_coord: <https://comp-rob2b.github.io/metamodels/geometry/coordinates#> .
 @prefix dyn_coord:  <https://comp-rob2b.github.io/metamodels/newtonian-rigid-body-dynamics/coordinates#> .
 
@@ -45,3 +46,46 @@ slv-ext:ForceCompositionSolver
         sh:nodeKind sh:BlankNodeOrIRI ;
         sh:class dyn_coord:WrenchCoordinate
     ] .
+
+slv-ext:VelocityConstraintSpecification
+    a rdfs:Class, sh:NodeShape ;
+    sh:targetClass slv-ext:VelocityConstraintSpecification ;
+    sh:message "A velocity constraint specification constrains at least one axis or direction, attached to at most one frame." ;
+    sh:property [
+        sh:path slv:constraints ;
+        sh:minCount 1 ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path slv:attached-to ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI
+    ] .
+
+slv-ext:PoseConstraintSpecification
+    a rdfs:Class, sh:NodeShape ;
+    sh:targetClass slv-ext:PoseConstraintSpecification ;
+    sh:message "A pose constraint specification constrains exactly one target pose, attached to exactly one frame." ;
+    sh:property [
+        sh:path slv:constraints ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path slv:attached-to ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI
+    ] .
+
+slv-ext:InverseVelocitySettingsShape
+    a sh:NodeShape ;
+    sh:targetSubjectsOf slv-ext:tolerance, slv-ext:damping, slv-ext:nullspace-gain,
+        slv-ext:maximum-iterations, slv-ext:task-weights ;
+    sh:message "An inverse velocity solver states each scalar setting at most once." ;
+    sh:property [ sh:path slv-ext:tolerance ; sh:maxCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path slv-ext:damping ; sh:maxCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path slv-ext:nullspace-gain ; sh:maxCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path slv-ext:maximum-iterations ; sh:maxCount 1 ; sh:datatype xsd:integer ] ;
+    sh:property [ sh:path slv-ext:task-weights ; sh:maxCount 1 ] .

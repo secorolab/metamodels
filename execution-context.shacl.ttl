@@ -21,6 +21,11 @@ exec:ExecutionContextShape
     sh:minCount 1 ;
     sh:maxCount 1 ;
   ] ;
+  sh:property [
+    sh:path exec:tick ;
+    sh:nodeKind sh:IRI ;
+    sh:maxCount 1 ;
+  ] ;
   # A file the run reads rather than carries -- device addresses and credentials change
   # nothing the controller computes and must not travel in an archived run graph.
   sh:property [
