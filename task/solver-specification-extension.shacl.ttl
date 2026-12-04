@@ -45,7 +45,3 @@ slv-ext:ForceCompositionSolver
         sh:nodeKind sh:BlankNodeOrIRI ;
         sh:class dyn_coord:WrenchCoordinate
     ] .
-
-slv-ext:VelocityConstraintSpecification a rdfs:Class .
-slv-ext:PoseConstraintSpecification a rdfs:Class .
-slv-ext:DirectionAligned a rdfs:Class .
