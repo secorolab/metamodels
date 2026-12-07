@@ -159,12 +159,20 @@
             }
         },
 
-        "VectorNorm": {
-            "@id": "geom-op-ext:VectorNorm",
+        "VectorRejection": {
+            "@id": "geom-op-ext:VectorRejection",
             "@context": {
                 "in":        { "@id": "geom-op:in", "@type": "@id" },
                 "direction": { "@id": "geom-op:direction", "@type": "@id" },
-                "norm":      { "@id": "geom-op-ext:norm", "@type": "@id" }
+                "out":       { "@id": "geom-op:out", "@type": "@id" }
+            }
+        },
+
+        "EuclideanNorm": {
+            "@id": "geom-op-ext:EuclideanNorm",
+            "@context": {
+                "in":   { "@id": "geom-op:in", "@type": "@id" },
+                "norm": { "@id": "geom-op-ext:norm", "@type": "@id" }
             }
         }
     }
