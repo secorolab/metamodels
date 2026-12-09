@@ -9,9 +9,14 @@
 algo-ext:Saturation
     a rdfs:Class, sh:NodeShape ;
     sh:targetClass algo-ext:Saturation ;
-    sh:message "A saturation bounds one quantity, or several together by their norm, in exactly one valid limit form; a lower and upper bound applies to one quantity only." ;
+    sh:message "A saturation bounds one quantity, or several together by the norm it names, in exactly one valid limit form; a lower and upper bound applies to one quantity only." ;
     sh:property [ sh:path algo-ext:in ; sh:minCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class qudt:Quantity ] ;
     sh:property [ sh:path algo-ext:out ; sh:minCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class qudt:Quantity ] ;
+    sh:property [ sh:path algo-ext:norm ; sh:maxCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class qudt:Quantity ] ;
+    sh:or (
+        [ sh:property [ sh:path algo-ext:in ; sh:maxCount 1 ] ; sh:property [ sh:path algo-ext:norm ; sh:maxCount 0 ] ]
+        [ sh:property [ sh:path algo-ext:in ; sh:minCount 2 ] ; sh:property [ sh:path algo-ext:norm ; sh:minCount 1 ] ]
+    ) ;
     sh:xone (
         [
             sh:property [

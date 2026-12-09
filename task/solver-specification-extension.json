@@ -12,10 +12,10 @@
         "PoseConstraintSpecification": "slv-ext:PoseConstraintSpecification",
         "DirectionAligned": "slv-ext:DirectionAligned",
 
-        "InverseVelocityPseudoInverse": "slv-ext:InverseVelocityPseudoInverse",
-        "InverseVelocityGivens": "slv-ext:InverseVelocityGivens",
-        "InverseVelocityNullSpaceOptimization": "slv-ext:InverseVelocityNullSpaceOptimization",
-        "InverseVelocityWeightedDampedLeastSquares": "slv-ext:InverseVelocityWeightedDampedLeastSquares",
+        "InverseVelocitySolver": "slv-ext:InverseVelocitySolver",
+        "PseudoInverse": "slv-ext:PseudoInverse",
+        "DampedLeastSquares": "slv-ext:DampedLeastSquares",
+        "NullSpaceProjection": "slv-ext:NullSpaceProjection",
 
         "tolerance": { "@id": "slv-ext:tolerance", "@type": "@id" },
         "maximum-iterations": { "@id": "slv-ext:maximum-iterations", "@type": "xsd:integer" },

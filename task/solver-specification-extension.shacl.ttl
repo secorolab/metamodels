@@ -79,6 +79,49 @@ slv-ext:PoseConstraintSpecification
         sh:nodeKind sh:IRI
     ] .
 
+# Inverse differential kinematics, q̇ = J# v + (I − J#J) q̇₀ (Siciliano et al. 2009, §3.5): the
+# inversion type says how J# is formed, NullSpaceProjection adds q̇₀. One node carries all types.
+slv-ext:InverseVelocitySolver
+    a rdfs:Class, sh:NodeShape ;
+    sh:targetClass slv-ext:InverseVelocitySolver ;
+    sh:message "An inverse velocity solver inverts the Jacobian exactly one way: as a pseudo-inverse or by damped least squares." ;
+    sh:xone (
+        [ sh:class slv-ext:PseudoInverse ]
+        [ sh:class slv-ext:DampedLeastSquares ]
+    ) .
+
+slv-ext:PseudoInverse
+    a rdfs:Class, sh:NodeShape ;
+    sh:targetClass slv-ext:PseudoInverse ;
+    sh:message "A pseudo-inverse is an inverse velocity solver." ;
+    sh:class slv-ext:InverseVelocitySolver .
+
+slv-ext:DampedLeastSquares
+    a rdfs:Class, sh:NodeShape ;
+    sh:targetClass slv-ext:DampedLeastSquares ;
+    sh:message "A damped least-squares inversion is an inverse velocity solver." ;
+    sh:class slv-ext:InverseVelocitySolver .
+
+slv-ext:NullSpaceProjection
+    a rdfs:Class, sh:NodeShape ;
+    sh:targetClass slv-ext:NullSpaceProjection ;
+    sh:message "A null-space projection belongs to an inverse velocity solver and drives joints toward a weighted target." ;
+    sh:class slv-ext:InverseVelocitySolver ;
+    sh:property [ sh:path slv-ext:nullspace-target ; sh:minCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path slv-ext:nullspace-weights ; sh:minCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ] .
+
+slv-ext:DampedLeastSquaresSettingsShape
+    a sh:NodeShape ;
+    sh:targetSubjectsOf slv-ext:damping, slv-ext:task-weights, slv-ext:joint-weights ;
+    sh:message "Damping and task or joint weights belong to a damped least-squares inversion." ;
+    sh:class slv-ext:DampedLeastSquares .
+
+slv-ext:NullSpaceSettingsShape
+    a sh:NodeShape ;
+    sh:targetSubjectsOf slv-ext:nullspace-target, slv-ext:nullspace-weights, slv-ext:nullspace-gain ;
+    sh:message "A null-space target, weights and gain belong to a null-space projection." ;
+    sh:class slv-ext:NullSpaceProjection .
+
 slv-ext:InverseVelocitySettingsShape
     a sh:NodeShape ;
     sh:targetSubjectsOf slv-ext:tolerance, slv-ext:damping, slv-ext:nullspace-gain,

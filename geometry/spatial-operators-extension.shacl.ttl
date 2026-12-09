@@ -539,37 +539,13 @@ geom-op-ext:LineOnLineProjection
         sh:class geom-coord:DirectionCoordinate
     ] .
 
-geom-op-ext:VectorRejection
-    a rdfs:Class, sh:NodeShape ;
-    sh:targetClass geom-op-ext:VectorRejection ;
-    sh:message "A vector rejection needs one 3-vector input and one direction, and produces one 3-vector: the part of the input perpendicular to the direction." ;
-    sh:property [
-        sh:path geom-op:in ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path geom-op:direction ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path geom-op:out ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] .
-
 geom-op-ext:EuclideanNorm
     a rdfs:Class, sh:NodeShape ;
     sh:targetClass geom-op-ext:EuclideanNorm ;
-    sh:message "A Euclidean norm needs one vector input and produces one norm quantity." ;
+    sh:message "A Euclidean norm needs one vector input, or the scalar components it is taken over, and produces one norm quantity." ;
     sh:property [
         sh:path geom-op:in ;
         sh:minCount 1 ;
-        sh:maxCount 1 ;
         sh:nodeKind sh:BlankNodeOrIRI
     ] ;
     sh:property [
