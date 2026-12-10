@@ -117,15 +117,13 @@ slv-ext:SingularValueDecomposition
     sh:message "A singular value decomposition belongs to an inverse velocity solver." ;
     sh:class slv-ext:InverseVelocitySolver .
 
-# KDL ChainIkSolverVel_pinv_givens
 slv-ext:GivensRotation
     a rdfs:Class, sh:NodeShape ;
     sh:targetClass slv-ext:GivensRotation ;
     sh:message "Givens rotations compute a singular value decomposition." ;
     sh:class slv-ext:SingularValueDecomposition .
 
-# Singular values below the threshold have their inverse set to zero: KDL `eps`, Isaac Lab
-# `min_singular_value`. KDL `maxiter` bounds the SVD's iterations.
+# Singular values below the threshold have their inverse set to zero.
 slv-ext:SingularValueTruncation
     a rdfs:Class, sh:NodeShape ;
     sh:targetClass slv-ext:SingularValueTruncation ;
