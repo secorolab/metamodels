@@ -15,15 +15,21 @@
         "InverseVelocitySolver": "slv-ext:InverseVelocitySolver",
         "PseudoInverse": "slv-ext:PseudoInverse",
         "DampedLeastSquares": "slv-ext:DampedLeastSquares",
+        "WeightedLeastSquares": "slv-ext:WeightedLeastSquares",
+        "SingularValueDecomposition": "slv-ext:SingularValueDecomposition",
+        "GivensRotation": "slv-ext:GivensRotation",
+        "SingularValueTruncation": "slv-ext:SingularValueTruncation",
+        "IterationLimited": "slv-ext:IterationLimited",
         "NullSpaceProjection": "slv-ext:NullSpaceProjection",
+        "JointPostureOptimization": "slv-ext:JointPostureOptimization",
 
-        "tolerance": { "@id": "slv-ext:tolerance", "@type": "@id" },
-        "maximum-iterations": { "@id": "slv-ext:maximum-iterations", "@type": "xsd:integer" },
-        "damping": { "@id": "slv-ext:damping", "@type": "@id" },
-        "task-weights": { "@id": "slv-ext:task-weights", "@type": "xsd:double", "@container": "@list" },
-        "joint-weights": { "@id": "slv-ext:joint-weights", "@type": "@id", "@container": "@set" },
-        "nullspace-target": { "@id": "slv-ext:nullspace-target", "@type": "@id", "@container": "@set" },
-        "nullspace-weights": { "@id": "slv-ext:nullspace-weights", "@type": "@id", "@container": "@set" },
-        "nullspace-gain": { "@id": "slv-ext:nullspace-gain", "@type": "@id" }
+        "singular-value-threshold": { "@id": "slv-ext:singular-value-threshold", "@type": "@id" },
+        "max-iterations": { "@id": "slv-ext:max-iterations", "@type": "xsd:integer" },
+        "damping-factor": { "@id": "slv-ext:damping-factor", "@type": "@id" },
+        "task-space-weights": { "@id": "slv-ext:task-space-weights", "@type": "xsd:double", "@container": "@list" },
+        "joint-space-weights": { "@id": "slv-ext:joint-space-weights", "@type": "@id", "@container": "@set" },
+        "target": { "@id": "slv-ext:target", "@type": "@id", "@container": "@set" },
+        "weights": { "@id": "slv-ext:weights", "@type": "@id", "@container": "@set" },
+        "gain": { "@id": "slv-ext:gain", "@type": "@id" }
     }
 }
