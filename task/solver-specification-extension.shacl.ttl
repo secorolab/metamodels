@@ -2,6 +2,7 @@
 @prefix slv-ext:  <https://secorolab.github.io/metamodels/task/solver-specification#> .
 @prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix sh:       <http://www.w3.org/ns/shacl#> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
 @prefix geom_coord: <https://comp-rob2b.github.io/metamodels/geometry/coordinates#> .
 @prefix dyn_coord:  <https://comp-rob2b.github.io/metamodels/newtonian-rigid-body-dynamics/coordinates#> .
 
@@ -45,3 +46,150 @@ slv-ext:ForceCompositionSolver
         sh:nodeKind sh:BlankNodeOrIRI ;
         sh:class dyn_coord:WrenchCoordinate
     ] .
+
+slv-ext:VelocityConstraintSpecification
+    a rdfs:Class, sh:NodeShape ;
+    sh:targetClass slv-ext:VelocityConstraintSpecification ;
+    sh:message "A velocity constraint specification constrains at least one axis or direction, attached to at most one frame." ;
+    sh:property [
+        sh:path slv:constraints ;
+        sh:minCount 1 ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path slv:attached-to ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI
+    ] .
+
+slv-ext:PoseConstraintSpecification
+    a rdfs:Class, sh:NodeShape ;
+    sh:targetClass slv-ext:PoseConstraintSpecification ;
+    sh:message "A pose constraint specification constrains exactly one target pose, attached to exactly one frame." ;
+    sh:property [
+        sh:path slv:constraints ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path slv:attached-to ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI
+    ] .
+
+# Inverse differential kinematics, q̇ = J# v + (I − J#J) q̇₀ (Siciliano et al. 2009, §3.5): the
+# inversion type says how J# is formed, NullSpaceProjection adds the null-space term and
+# JointPostureOptimization chooses q̇₀. One node carries all types.
+slv-ext:InverseVelocitySolver
+    a rdfs:Class, sh:NodeShape ;
+    sh:targetClass slv-ext:InverseVelocitySolver ;
+    sh:message "An inverse velocity solver inverts the Jacobian exactly one way: as a pseudo-inverse or by damped least squares." ;
+    sh:xone (
+        [ sh:class slv-ext:PseudoInverse ]
+        [ sh:class slv-ext:DampedLeastSquares ]
+    ) .
+
+slv-ext:PseudoInverse
+    a rdfs:Class, sh:NodeShape ;
+    sh:targetClass slv-ext:PseudoInverse ;
+    sh:message "A pseudo-inverse is an inverse velocity solver." ;
+    sh:class slv-ext:InverseVelocitySolver .
+
+slv-ext:DampedLeastSquares
+    a rdfs:Class, sh:NodeShape ;
+    sh:targetClass slv-ext:DampedLeastSquares ;
+    sh:message "A damped least-squares inversion is an inverse velocity solver, with at most one damping factor." ;
+    sh:class slv-ext:InverseVelocitySolver ;
+    sh:property [ sh:path slv-ext:damping-factor ; sh:maxCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ] .
+
+slv-ext:WeightedLeastSquares
+    a rdfs:Class, sh:NodeShape ;
+    sh:targetClass slv-ext:WeightedLeastSquares ;
+    sh:message "A weighted least-squares inversion is an inverse velocity solver, with at most one list of task-space weights." ;
+    sh:class slv-ext:InverseVelocitySolver ;
+    sh:property [ sh:path slv-ext:task-space-weights ; sh:maxCount 1 ] .
+
+slv-ext:SingularValueDecomposition
+    a rdfs:Class, sh:NodeShape ;
+    sh:targetClass slv-ext:SingularValueDecomposition ;
+    sh:message "A singular value decomposition belongs to an inverse velocity solver." ;
+    sh:class slv-ext:InverseVelocitySolver .
+
+slv-ext:GivensRotation
+    a rdfs:Class, sh:NodeShape ;
+    sh:targetClass slv-ext:GivensRotation ;
+    sh:message "Givens rotations compute a singular value decomposition." ;
+    sh:class slv-ext:SingularValueDecomposition .
+
+# Singular values below the threshold have their inverse set to zero.
+slv-ext:SingularValueTruncation
+    a rdfs:Class, sh:NodeShape ;
+    sh:targetClass slv-ext:SingularValueTruncation ;
+    sh:message "A singular-value truncation truncates a singular value decomposition and states one singular-value threshold." ;
+    sh:class slv-ext:SingularValueDecomposition ;
+    sh:property [
+        sh:path slv-ext:singular-value-threshold ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] .
+
+slv-ext:IterationLimited
+    a rdfs:Class, sh:NodeShape ;
+    sh:targetClass slv-ext:IterationLimited ;
+    sh:message "An iteration limit belongs to an inverse velocity solver and states one maximum number of iterations." ;
+    sh:class slv-ext:InverseVelocitySolver ;
+    sh:property [
+        sh:path slv-ext:max-iterations ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:integer
+    ] .
+
+slv-ext:NullSpaceProjection
+    a rdfs:Class, sh:NodeShape ;
+    sh:targetClass slv-ext:NullSpaceProjection ;
+    sh:message "A null-space projection belongs to an inverse velocity solver." ;
+    sh:class slv-ext:InverseVelocitySolver .
+
+slv-ext:JointPostureOptimization
+    a rdfs:Class, sh:NodeShape ;
+    sh:targetClass slv-ext:JointPostureOptimization ;
+    sh:message "A joint posture optimization drives the null space toward a weighted joint target, with at most one gain." ;
+    sh:class slv-ext:NullSpaceProjection ;
+    sh:property [ sh:path slv-ext:target ; sh:minCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path slv-ext:weights ; sh:minCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path slv-ext:gain ; sh:maxCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ] .
+
+slv-ext:DampedLeastSquaresSettingsShape
+    a sh:NodeShape ;
+    sh:targetSubjectsOf slv-ext:damping-factor ;
+    sh:message "A damping factor belongs to a damped least-squares inversion." ;
+    sh:class slv-ext:DampedLeastSquares .
+
+slv-ext:WeightedLeastSquaresSettingsShape
+    a sh:NodeShape ;
+    sh:targetSubjectsOf slv-ext:task-space-weights, slv-ext:joint-space-weights ;
+    sh:message "Task-space and joint-space weights belong to a weighted least-squares inversion." ;
+    sh:class slv-ext:WeightedLeastSquares .
+
+slv-ext:SingularValueTruncationSettingsShape
+    a sh:NodeShape ;
+    sh:targetSubjectsOf slv-ext:singular-value-threshold ;
+    sh:message "A singular-value threshold belongs to a singular-value truncation." ;
+    sh:class slv-ext:SingularValueTruncation .
+
+slv-ext:IterationLimitedSettingsShape
+    a sh:NodeShape ;
+    sh:targetSubjectsOf slv-ext:max-iterations ;
+    sh:message "A maximum number of iterations belongs to an iteration limit." ;
+    sh:class slv-ext:IterationLimited .
+
+slv-ext:JointPostureOptimizationSettingsShape
+    a sh:NodeShape ;
+    sh:targetSubjectsOf slv-ext:target, slv-ext:weights, slv-ext:gain ;
+    sh:message "A target, weights and gain belong to a joint posture optimization." ;
+    sh:class slv-ext:JointPostureOptimization .
+

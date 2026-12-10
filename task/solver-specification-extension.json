@@ -2,9 +2,34 @@
     "@context": {
         "@version": 1.1,
         "slv-ext": "https://secorolab.github.io/metamodels/task/solver-specification#",
+        "xsd": "http://www.w3.org/2001/XMLSchema#",
 
         "CommandForwardingSolver": "slv-ext:CommandForwardingSolver",
         "VelocityDistributionSolver": "slv-ext:VelocityDistributionSolver",
-        "ForceCompositionSolver": "slv-ext:ForceCompositionSolver"
+        "ForceCompositionSolver": "slv-ext:ForceCompositionSolver",
+
+        "VelocityConstraintSpecification": "slv-ext:VelocityConstraintSpecification",
+        "PoseConstraintSpecification": "slv-ext:PoseConstraintSpecification",
+        "DirectionAligned": "slv-ext:DirectionAligned",
+
+        "InverseVelocitySolver": "slv-ext:InverseVelocitySolver",
+        "PseudoInverse": "slv-ext:PseudoInverse",
+        "DampedLeastSquares": "slv-ext:DampedLeastSquares",
+        "WeightedLeastSquares": "slv-ext:WeightedLeastSquares",
+        "SingularValueDecomposition": "slv-ext:SingularValueDecomposition",
+        "GivensRotation": "slv-ext:GivensRotation",
+        "SingularValueTruncation": "slv-ext:SingularValueTruncation",
+        "IterationLimited": "slv-ext:IterationLimited",
+        "NullSpaceProjection": "slv-ext:NullSpaceProjection",
+        "JointPostureOptimization": "slv-ext:JointPostureOptimization",
+
+        "singular-value-threshold": { "@id": "slv-ext:singular-value-threshold", "@type": "@id" },
+        "max-iterations": { "@id": "slv-ext:max-iterations", "@type": "xsd:integer" },
+        "damping-factor": { "@id": "slv-ext:damping-factor", "@type": "@id" },
+        "task-space-weights": { "@id": "slv-ext:task-space-weights", "@type": "xsd:double", "@container": "@list" },
+        "joint-space-weights": { "@id": "slv-ext:joint-space-weights", "@type": "@id", "@container": "@set" },
+        "target": { "@id": "slv-ext:target", "@type": "@id", "@container": "@set" },
+        "weights": { "@id": "slv-ext:weights", "@type": "@id", "@container": "@set" },
+        "gain": { "@id": "slv-ext:gain", "@type": "@id" }
     }
 }

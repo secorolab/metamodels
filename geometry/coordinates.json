@@ -48,6 +48,14 @@
         "has-coordinate-policy": {
             "@id": "geom-coord:has-coordinate-policy",
             "@type": "@id"
+        },
+        "has-position-coordinate": {
+            "@id": "geom-coord:has-position-coordinate",
+            "@type": "@id"
+        },
+        "has-orientation-coordinate": {
+            "@id": "geom-coord:has-orientation-coordinate",
+            "@type": "@id"
         }
     }
 }

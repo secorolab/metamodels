@@ -539,6 +539,23 @@ geom-op-ext:LineOnLineProjection
         sh:class geom-coord:DirectionCoordinate
     ] .
 
+geom-op-ext:EuclideanNorm
+    a rdfs:Class, sh:NodeShape ;
+    sh:targetClass geom-op-ext:EuclideanNorm ;
+    sh:message "A Euclidean norm needs one vector input, or the scalar components it is taken over, and produces one norm quantity." ;
+    sh:property [
+        sh:path geom-op:in ;
+        sh:minCount 1 ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path geom-op-ext:norm ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:class qudt:Quantity
+    ] .
+
 geom-op-ext:PathParameterShape
     a sh:NodeShape ;
     sh:message "A path parameter must be a dimensionless quantity whose value, when it has one, lies in the interval [0, 1]." ;

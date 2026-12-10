@@ -157,6 +157,14 @@
                 "distance": { "@id": "geom-op:distance", "@type": "@id" },
                 "gradient": { "@id": "geom-op-ext:gradient", "@type": "@id" }
             }
+        },
+
+        "EuclideanNorm": {
+            "@id": "geom-op-ext:EuclideanNorm",
+            "@context": {
+                "in":   { "@id": "geom-op:in", "@type": "@id" },
+                "norm": { "@id": "geom-op-ext:norm", "@type": "@id" }
+            }
         }
     }
 }
