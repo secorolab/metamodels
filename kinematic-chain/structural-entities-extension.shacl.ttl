@@ -127,6 +127,24 @@ kc-ext:QuantityValueShape
     sh:maxCount 1 ;
   ] .
 
+kc-ext:FixedJoint
+  a rdfs:Class ;
+  rdfs:subClassOf kc:Joint ;
+  rdfs:comment "A joint with zero degrees of freedom that maintains a constant relative pose between its attachment frames." .
+
+kc-ext:FixedJointShape
+  a sh:NodeShape ;
+  sh:targetClass kc-ext:FixedJoint ;
+  sh:property [
+    sh:path rdf:type ;
+    sh:hasValue kc:Joint ;
+    sh:message "A fixed joint must also have type kc:Joint." ;
+  ] ;
+  sh:not [
+    sh:class kc:RevoluteJoint ;
+  ] ;
+  sh:message "A fixed joint cannot also be a revolute joint." .
+
 kc-ext:Scleronomic
   a rdfs:Class ;
   rdfs:comment "A scleronomic constraint: a holonomic equality constraint phi(q1..qn) = 0, a function of joint position variables only (Featherstone, Rigid Body Dynamics Algorithms, sec. 3.4)." .
