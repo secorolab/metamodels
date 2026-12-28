@@ -5,6 +5,7 @@
         "kc-ext": "https://secorolab.github.io/metamodels/kinematic-chain/structural-entities-extension#",
 
         "Scleronomic": "kc-ext:Scleronomic",
+        "FixedJoint": "kc-ext:FixedJoint",
 
         "JointLimit": {
             "@id": "kc-ext:JointLimit",
