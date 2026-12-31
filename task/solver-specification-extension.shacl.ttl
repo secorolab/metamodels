@@ -79,9 +79,10 @@ slv-ext:PoseConstraintSpecification
         sh:nodeKind sh:IRI
     ] .
 
-# Inverse differential kinematics, q̇ = J# v + (I − J#J) q̇₀ (Siciliano et al. 2009, §3.5): the
-# inversion type says how J# is formed, NullSpaceProjection adds the null-space term and
-# JointPostureOptimization chooses q̇₀. One node carries all types.
+# Inverse differential kinematics (Siciliano et al. 2009, Sec. 3.5):
+#   $\dot{q} = J^{\#} v + (I - J^{\#} J) \dot{q}_0$
+# The inversion type says how $J^{\#}$ is formed, NullSpaceProjection adds the null-space term and
+# JointPostureOptimization chooses $\dot{q}_0$. One node carries all types.
 slv-ext:InverseVelocitySolver
     a rdfs:Class, sh:NodeShape ;
     sh:targetClass slv-ext:InverseVelocitySolver ;
