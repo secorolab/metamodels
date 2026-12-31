@@ -22,7 +22,7 @@ exec:ExecutionContextShape
     sh:maxCount 1 ;
   ] ;
   sh:property [
-    sh:path exec:tick ;
+    sh:path exec:step-event ;
     sh:nodeKind sh:IRI ;
     sh:maxCount 1 ;
   ] ;
