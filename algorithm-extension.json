@@ -10,6 +10,7 @@
             "@context": {
                 "in": { "@id": "algo-ext:in", "@type": "@id" },
                 "out": { "@id": "algo-ext:out", "@type": "@id" },
+                "norm": { "@id": "algo-ext:norm", "@type": "@id" },
                 "maximum-absolute-value": { "@id": "algo-ext:maximum-absolute-value", "@type": "@id" },
                 "lower-bound": { "@id": "algo-ext:lower-bound", "@type": "@id" },
                 "upper-bound": { "@id": "algo-ext:upper-bound", "@type": "@id" }
